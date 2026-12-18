@@ -1,6 +1,6 @@
 [tools]
-dotnet = "9.0.102"
-node = "26.5.0"
+dotnet = "10.0.400"
+node = "26.15.1"
 
 [tasks.check]
 description = "Build the client and run all JavaScript and .NET tests"

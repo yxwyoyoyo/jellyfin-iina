@@ -18,7 +18,13 @@ export function isPlayableVideo(item) {
 
 export function buildIinaUrl({ streamUrl, startSeconds = 0, fullscreen = false }) {
   const url = new URL('iina://open');
-  url.searchParams.set('url', streamUrl);
+  const mediaUrl = new URL(streamUrl);
+  const legacyToken = mediaUrl.searchParams.get('api_key');
+  if (legacyToken && !mediaUrl.searchParams.has('ApiKey')) {
+    mediaUrl.searchParams.set('ApiKey', legacyToken);
+  }
+  mediaUrl.searchParams.delete('api_key');
+  url.searchParams.set('url', mediaUrl.toString());
   url.searchParams.set('new_window', '1');
   if (fullscreen) url.searchParams.set('full_screen', '1');
   const position = Number(startSeconds);
