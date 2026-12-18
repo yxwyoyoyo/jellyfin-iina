@@ -5,11 +5,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const legacy = process.argv.includes('--legacy');
-const targetAbi = legacy ? '10.7.7.0' : '10.11.11.0';
+const targetAbi = legacy ? '10.7.7.0' : '12.4.0.0';
 const buildDirectory = legacy ? 'plugin-10.7.7' : 'plugin';
 const archiveName = legacy
-  ? 'JellyfinIina_0.1.3.0_jf10.7.7.zip'
-  : 'JellyfinIina_0.1.3.0.zip';
+  ? 'JellyfinIina_0.1.4.0_jf10.7.7.zip'
+  : 'JellyfinIina_0.1.4.0.zip';
 const staging = path.join(root, 'artifacts', legacy ? 'package-10.7.7' : 'package');
 const outputDirectory = path.join(root, 'out');
 const output = path.join(outputDirectory, archiveName);
@@ -29,7 +29,7 @@ const meta = {
   owner: 'yxwyoyoyo',
   targetAbi,
   timestamp: new Date().toISOString(),
-  version: '0.1.3.0'
+  version: '0.1.4.0'
 };
 
 await writeFile(path.join(staging, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);

@@ -23,7 +23,7 @@ test('recognizes videos', () => {
 });
 
 test('explicitly starts new videos at the beginning', () => {
-  const copyStreamUrl = 'https://media.test/Items/abc/Download?api_key=secret-token';
+  const copyStreamUrl = 'https://media.test/Items/abc/Download?ApiKey=secret-token';
   const result = buildIinaUrl({ streamUrl: copyStreamUrl });
   const url = new URL(result);
   assert.equal(url.protocol, 'iina:');
@@ -52,4 +52,11 @@ test('replay on a detail page starts from the beginning', () => {
 test('converts Jellyfin ticks to seconds', () => {
   assert.equal(resumeSeconds({ UserData: { PlaybackPositionTicks: 125_000_000 } }), 12.5);
   assert.equal(resumeSeconds({}), 0);
+});
+
+test('converts legacy download token for Jellyfin 12', () => {
+  const result = buildIinaUrl({ streamUrl: 'https://media.test/Items/abc/Download?api_key=token' });
+  const media = new URL(new URL(result).searchParams.get('url'));
+  assert.equal(media.searchParams.get('ApiKey'), 'token');
+  assert.equal(media.searchParams.has('api_key'), false);
 });

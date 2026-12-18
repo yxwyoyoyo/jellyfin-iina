@@ -9,7 +9,7 @@ pages open the same item in IINA without changing Jellyfin’s button appearance
 ## Requirements
 
 - macOS with [IINA](https://iina.io/) installed
-- Jellyfin Server 10.7.7 or 10.11.11
+- Jellyfin Server 10.7.7, 10.11.11, or 12.4
 - A browser using the Jellyfin Web client served by that server
 
 ## Install
